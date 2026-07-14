@@ -39,7 +39,7 @@ export const Preloader = () => {
                 A
               </div>
               <span className="font-display font-bold text-2xl tracking-tighter">
-                Abhishek<span className="text-accent">.</span>
+                Welcom to Abhishek's World<span className="text-accent">.</span>
               </span>
             </motion.div>
 

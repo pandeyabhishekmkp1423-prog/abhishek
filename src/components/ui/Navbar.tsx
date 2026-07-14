@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Github, Linkedin, Twitter } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
@@ -13,22 +13,51 @@ const navLinks = [
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const lastScrollY = useRef(0);
+  const scrollTimeout = useRef<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const currentScrollY = window.scrollY;
+
+      // Clear previous timeout
+      if (scrollTimeout.current) {
+        clearTimeout(scrollTimeout.current);
+      }
+
+      setIsScrolled(currentScrollY > 50);
+
+      // Show on scroll up, hide on scroll down
+      if (currentScrollY > lastScrollY.current && currentScrollY > 200) { // Scrolling down
+        setIsHidden(true); 
+      } else {
+        setIsHidden(false); // Scrolling up
+      }
+
+      // Set a new timeout to hide the navbar when scrolling stops
+      scrollTimeout.current = window.setTimeout(() => {
+        if (window.scrollY > 200) {
+          setIsHidden(true);
+        }
+      }, 1500); // Hide after 1.5 seconds of inactivity
+
+      lastScrollY.current = currentScrollY;
     };
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollTimeout.current) {
+        clearTimeout(scrollTimeout.current);
+      }
+    };
   }, []);
 
   return (
     <nav 
-      className={cn(
-        "fixed top-0 left-0 w-full z-[100] transition-all duration-500 px-6 py-6",
-        isScrolled ? "py-4" : "py-8"
-      )}
+      className={cn("fixed top-0 left-0 w-full z-[100] transition-all duration-500 px-6", isScrolled ? "py-4" : "py-8", isHidden && !isMobileMenuOpen ? "-translate-y-full" : "translate-y-0")}
     >
       <div className={cn(
         "container mx-auto flex items-center justify-between px-6 py-3 rounded-full transition-all duration-500",

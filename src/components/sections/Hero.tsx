@@ -60,11 +60,9 @@ export const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <span className="inline-block px-4 py-1.5 mb-6 text-xs font-mono tracking-widest uppercase border border-accent/30 rounded-full bg-accent/5 text-accent">
-            Full Stack Developer & Systems Architect
-          </span>
           
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-display font-extrabold mb-8 leading-[0.9] tracking-tighter">
+          
+          <h3 className="text-6xl md:text-8xl lg:text-9xl font-display font-extrabold mb-8 leading-[0.9] tracking-tighter">
             <motion.span 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -89,7 +87,10 @@ export const Hero = () => {
             >
               Web Systems
             </motion.span>
-          </h1>
+          </h3>
+          <span className="inline-block px-4 py-1.5 mb-6 text-xs font-mono tracking-widest uppercase border border-accent/30 rounded-full bg-accent/5 text-accent">
+            Full Stack Developer & Systems Architect
+          </span>
 
           <motion.p 
             initial={{ opacity: 0 }}
