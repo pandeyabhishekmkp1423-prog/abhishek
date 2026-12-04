@@ -1,149 +1,44 @@
-import React, { useRef, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'motion/react';
-import { ExternalLink, Github } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const projects = [
-  {
-    title: "EcoSphere Dashboard",
-    category: "SaaS / Analytics",
-    image: "https://picsum.photos/seed/eco/1200/800",
-    description: "A high-performance real-time monitoring system for sustainable energy grids.",
-    tags: ["React", "Node.js", "D3.js", "PostgreSQL"],
-    link: "#",
-    github: "#"
-  },
-  {
-    title: "Nexus E-Commerce",
-    category: "E-Commerce / Retail",
-    image: "https://picsum.photos/seed/nexus/1200/800",
-    description: "A premium headless commerce platform with lightning-fast search and checkout.",
-    tags: ["Next.js", "Shopify", "Tailwind", "Framer Motion"],
-    link: "#",
-    github: "#"
-  },
-  {
-    title: "Vanguard Admin",
-    category: "Enterprise / Tooling",
-    image: "https://picsum.photos/seed/vanguard/1200/800",
-    description: "Custom internal management system for large-scale logistics operations.",
-    tags: ["TypeScript", "Express", "MongoDB", "Redis"],
-    link: "#",
-    github: "#"
-  },
-  {
-    title: "Aura Social",
-    category: "Social Media / Mobile",
-    image: "https://picsum.photos/seed/aura/1200/800",
-    description: "A privacy-focused social network with end-to-end encrypted messaging.",
-    tags: ["React Native", "Firebase", "WebRTC"],
-    link: "#",
-    github: "#"
-  }
+type Project = { title: string; category: string; description: string; url: string | null; image?: string };
+const projects: Project[] = [
+  { title: 'Garage Management System', category: 'Applications', description: 'Garage management platform covering entry, service workflow, billing and delivery.', url: 'https://early-olivedrab-sandpiper-32.hostingersite.com/branch/login', image: '/images/Garage Management System Showcase.png' },
+  { title: 'Babaspkdedu — School ERP', category: 'Applications', description: 'School management system for students, fees, administration and reports.', url: 'https://babaspkdedu.in/admin', image: '/images/Education Technology Portfolio Showcase.png' },
+  { title: 'Vibemerger CRM', category: 'Applications', description: 'Business management platform for clients, projects, tasks and operations.', url: 'https://portal.vibemergers.com/', image: '/images/Vibemerger CRM Operations Dashboard.png' },
+  { title: 'Vibemergers', category: 'Websites', description: 'Corporate website and digital presence for an IT services company.', url: 'https://vibemergers.com/' },
+  { title: 'Swapnil Pandey — Personal Portfolio', category: 'Websites', description: 'Personal portfolio website and online presence.', url: 'https://swapnilpandeyg.com/' },
+  { title: 'Metawaves LMS', category: 'Applications', description: 'Learning management platform for students and instructors.', url: 'https://metawaves.ai/' },
+  { title: 'Scentrun', category: 'Websites', description: 'Perfume e-commerce website and shopping experience.', url: 'https://scentrun.com/', image: '/images/Scentrun Luxury Perfume Platform.png' },
+  { title: 'Sarvjan Hit Party', category: 'Websites', description: 'Political party website with membership workflows.', url: 'https://sarvjanhitparty.org/' },
+  { title: 'Aakaar Digital', category: 'Websites', description: 'Digital marketing and IT solutions company website.', url: 'https://aakaardigital.com/' },
+  { title: 'Vyom Media', category: 'Websites', description: 'Digital agency and SEO-focused business positioning.', url: 'https://vyommedia.com/' },
+  { title: 'Pavaki Infra', category: 'Websites', description: 'Construction and infrastructure company website project.', url: 'https://pavakiinfra.com/' },
+  { title: 'Canada Digital Tech', category: 'Websites', description: 'Website and digital presence project.', url: 'https://canadadigitaltech.ca/' },
+  { title: 'Maple Tech Solutions', category: 'Websites', description: 'Website and digital presence project.', url: 'https://mapletechsolution.ca/' },
+  { title: 'TechVora Inc.', category: 'Websites', description: 'Website and digital presence project.', url: 'https://techvorainc.ca/' },
+  { title: 'My Cosmetic Surgery', category: 'Websites', description: 'Website and digital presence project.', url: 'https://mycosmeticsurgery.in/' },
+  { title: 'Cigna USPills', category: 'Websites', description: 'Website and digital presence project.', url: 'https://cignauspills.com/' },
+  { title: 'DV Kids Castle', category: 'Other Projects', description: 'Shopify e-commerce project.', url: null },
+  { title: 'GaonMitra', category: 'Applications', description: 'Bilingual village marketplace application.', url: null },
+  { title: 'TempFixApp / Roadking', category: 'Applications', description: 'Mobile application development.', url: null },
+  { title: 'UGO Platform', category: 'Applications', description: 'Multi-component digital platform.', url: null },
+  { title: 'Vote Vaani', category: 'Other Projects', description: 'Digital initiative and public engagement project.', url: null },
+  { title: 'Wallgreenus', category: 'Websites', description: 'Website and digital presence project.', url: null },
+  { title: 'Branding & Creative Projects', category: 'Other Projects', description: 'Logo, visual identity and marketing creative work.', url: null },
 ];
+const featured = projects.filter((p) => ['Garage Management System', 'Vibemerger CRM', 'Scentrun'].includes(p.title) || p.title.toLowerCase().startsWith('babaspkdedu'));
 
-export const Projects = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLDivElement>(null);
+function Preview({ title, image }: { title: string; image?: string }) {
+  if (title.toLowerCase().startsWith('babaspkdedu')) image = '/images/Education Technology Portfolio Showcase.png';
+  image = image ?? ({
+    'Garage Management System': '/images/Garage Management System Showcase.png',
+    'Babas PK Dedu — School ERP': '/images/Education Technology Portfolio Showcase.png',
+    'Vibemerger CRM': '/images/Vibemerger CRM Operations Dashboard.png',
+    'Scentrun': '/images/Scentrun Luxury Perfume Platform.png',
+  } as Record<string, string>)[title];
+  if (image) return <div className="w-full max-w-full aspect-[16/10] rounded-2xl bg-cream border border-ink/10 overflow-hidden"><img src={image} alt={`${title} project screenshot`} loading="lazy" decoding="async" className="block w-full h-full object-contain object-center" /></div>;
+  return <div className="aspect-[16/10] rounded-2xl bg-cream border border-ink/10 overflow-hidden p-4" aria-label={`${title} preview placeholder`}><div className="h-full rounded-xl border border-ink/10 bg-vanilla" /></div>;
+}
 
-  useEffect(() => {
-    const pin = gsap.fromTo(
-      sectionRef.current,
-      { translateX: 0 },
-      {
-        translateX: "-300vw",
-        ease: "none",
-        duration: 1,
-        scrollTrigger: {
-          trigger: triggerRef.current,
-          start: "top top",
-          end: "2000 top",
-          scrub: 0.6,
-          pin: true,
-          anticipatePin: 1,
-        },
-      }
-    );
-    return () => {
-      pin.kill();
-    };
-  }, []);
-
-  return (
-    <section id="projects" className="overflow-hidden bg-primary">
-      <div ref={triggerRef}>
-        <div ref={sectionRef} className="h-screen w-[400vw] flex flex-row relative">
-          {/* Section Header */}
-          <div className="h-screen w-screen flex flex-col justify-center px-20">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 className="text-8xl md:text-[12rem] font-display font-black leading-none tracking-tighter mb-8">
-                SELECTED<br />
-                <span className="text-accent">WORKS</span>
-              </h2>
-              <p className="max-w-xl text-xl text-white/50 font-light">
-                A collection of premium digital products built with precision, 
-                performance, and user experience at the core.
-              </p>
-            </motion.div>
-          </div>
-
-          {/* Project Panels */}
-          {projects.map((project, index) => (
-            <div key={index} className="h-screen w-screen flex items-center justify-center p-10 md:p-20">
-              <div className="relative w-full h-full max-w-6xl group overflow-hidden rounded-3xl">
-                {/* Project Image */}
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  referrerPolicy="no-referrer"
-                />
-                
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
-
-                {/* Content */}
-                <div className="absolute bottom-0 left-0 w-full p-8 md:p-16 flex flex-col md:flex-row items-end justify-between gap-8">
-                  <div className="max-w-2xl">
-                    <span className="text-accent font-mono text-sm tracking-widest uppercase mb-4 block">
-                      {project.category}
-                    </span>
-                    <h3 className="text-4xl md:text-6xl font-display font-bold mb-6">
-                      {project.title}
-                    </h3>
-                    <p className="text-lg text-white/70 mb-8 line-clamp-2">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-3">
-                      {project.tags.map(tag => (
-                        <span key={tag} className="px-4 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs font-medium border border-white/10">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <a href={project.github} className="w-14 h-14 rounded-full glass flex items-center justify-center hover:bg-accent hover:border-accent transition-all">
-                      <Github size={24} />
-                    </a>
-                    <a href={project.link} className="w-14 h-14 rounded-full bg-accent flex items-center justify-center hover:scale-110 transition-all">
-                      <ExternalLink size={24} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+export const Projects = () => { const [filter, setFilter] = useState('All Work'); const shown = (filter === 'All Work' ? projects : projects.filter((p) => p.category === filter)).filter((p) => !featured.some((f) => f.title === p.title)); return <section id="projects" className="py-24 md:py-32"><div className="container"><div className="mb-14"><p className="eyebrow mb-5">Selected work</p><h2 className="text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold tracking-[-.06em] leading-[.98]">A selection of<br/>real-world work.</h2></div><div className="grid md:grid-cols-2 gap-8 mb-24">{featured.map((p) => <article key={p.title} className="group"><Preview title={p.title}/><div className="flex justify-between gap-4 mt-5"><div><p className="eyebrow mb-2">Featured · {p.category}</p><h3 className="text-2xl font-extrabold tracking-[-.04em]">{p.title}</h3><p className="mt-2 text-base text-muted leading-7 max-w-md">{p.description}</p></div>{p.url && <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Visit ${p.title}`} className="shrink-0 w-10 h-10 rounded-full border border-ink/15 flex items-center justify-center group-hover:bg-ink group-hover:text-vanilla"><ExternalLink size={16}/></a>}</div></article>)}</div><div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"><div><p className="eyebrow mb-3">More projects</p><h3 className="text-3xl md:text-4xl font-extrabold tracking-[-.05em]">More of the work.</h3></div><div className="flex flex-wrap gap-2">{['All Work','Websites','Applications','Other Projects'].map((x) => <button key={x} onClick={() => setFilter(x)} className={`px-4 py-2 rounded-full text-sm font-bold border ${filter === x ? 'bg-ink text-vanilla border-ink' : 'border-ink/15 hover:border-ink/40'}`}>{x}</button>)}</div></div><div className="grid md:grid-cols-2 gap-x-12">{shown.map((p, i) => <article key={p.title} className="border-t rule py-6 group"><div className="flex justify-between gap-6"><div className="min-w-0 flex gap-4"><span className="text-indigo-muted text-sm pt-1">{String(i + 1).padStart(2, '0')}</span><div><p className="eyebrow mb-2">{p.category}</p><h4 className="text-xl md:text-2xl font-extrabold tracking-[-.03em]">{p.title}</h4><p className="mt-2 text-sm md:text-base text-muted leading-6">{p.description}</p></div></div>{p.url ? <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Visit ${p.title}`} className="shrink-0 w-9 h-9 rounded-full border border-ink/15 flex items-center justify-center group-hover:bg-ink group-hover:text-vanilla"><ExternalLink size={15}/></a> : <span className="shrink-0 text-xs text-muted text-right">Details available<br/>on request</span>}</div></article>)}</div><div className="mt-16 max-w-2xl border-l-2 border-indigo-muted pl-6"><p className="text-xl font-bold">This is just a selection of my work.</p><p className="mt-3 text-base text-muted leading-7">Beyond the projects featured here, I've also worked on additional websites, internal tools, business applications, integrations, automation, UI improvements, deployment and ongoing development.</p></div></div></section>; };
