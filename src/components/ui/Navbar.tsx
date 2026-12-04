@@ -163,12 +163,15 @@ export const Navbar = () => {
                 >
                   {PROFILE.email}
                 </a>
-                <a
-                  href={PROFILE.phoneHref}
-                  className="block text-muted hover:text-ink transition-colors"
-                >
-                  {PROFILE.phoneDisplay}
-                </a>
+                {PROFILE.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="block text-muted hover:text-ink transition-colors"
+                  >
+                    {phone.display}
+                  </a>
+                ))}
               </div>
             </motion.div>
           </div>

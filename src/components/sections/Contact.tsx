@@ -102,12 +102,17 @@ export const Contact = () => {
               <p className="text-xs font-semibold uppercase tracking-[0.1em] text-vanilla/60">
                 Phone
               </p>
-              <a
-                href={PROFILE.phoneHref}
-                className="mt-2 inline-block text-base sm:text-lg font-bold hover:underline underline-offset-4"
-              >
-                {PROFILE.phoneDisplay}
-              </a>
+              <div className="mt-2 flex flex-col items-start gap-1">
+                {PROFILE.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="inline-block text-base sm:text-lg font-bold hover:underline underline-offset-4"
+                  >
+                    {phone.display}
+                  </a>
+                ))}
+              </div>
             </div>
 
             <div className="border-t border-vanilla/20 pt-5">

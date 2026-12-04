@@ -41,9 +41,15 @@ const Footer = () => (
         >
           {PROFILE.email}
         </a>
-        <a href={PROFILE.phoneHref} className="hover:text-ink transition-colors">
-          {PROFILE.phoneDisplay}
-        </a>
+        {PROFILE.phones.map((phone) => (
+          <a
+            key={phone.href}
+            href={phone.href}
+            className="hover:text-ink transition-colors whitespace-nowrap"
+          >
+            {phone.display}
+          </a>
+        ))}
         <a
           href={PROFILE.githubHref}
           target="_blank"
