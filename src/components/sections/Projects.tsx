@@ -1,44 +1,219 @@
 import { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  FEATURED_PROJECTS,
+  PROJECTS,
+  type ProjectCategory,
+} from '@/src/data/projects';
+import { PageMeta } from '@/src/components/seo/PageMeta';
 
-type Project = { title: string; category: string; description: string; url: string | null; image?: string };
-const projects: Project[] = [
-  { title: 'Garage Management System', category: 'Applications', description: 'Garage management platform covering entry, service workflow, billing and delivery.', url: 'https://early-olivedrab-sandpiper-32.hostingersite.com/branch/login', image: '/images/Garage Management System Showcase.png' },
-  { title: 'Babaspkdedu — School ERP', category: 'Applications', description: 'School management system for students, fees, administration and reports.', url: 'https://babaspkdedu.in/admin', image: '/images/Education Technology Portfolio Showcase.png' },
-  { title: 'Vibemerger CRM', category: 'Applications', description: 'Business management platform for clients, projects, tasks and operations.', url: 'https://portal.vibemergers.com/', image: '/images/Vibemerger CRM Operations Dashboard.png' },
-  { title: 'Vibemergers', category: 'Websites', description: 'Corporate website and digital presence for an IT services company.', url: 'https://vibemergers.com/' },
-  { title: 'Swapnil Pandey — Personal Portfolio', category: 'Websites', description: 'Personal portfolio website and online presence.', url: 'https://swapnilpandeyg.com/' },
-  { title: 'Metawaves LMS', category: 'Applications', description: 'Learning management platform for students and instructors.', url: 'https://metawaves.ai/' },
-  { title: 'Scentrun', category: 'Websites', description: 'Perfume e-commerce website and shopping experience.', url: 'https://scentrun.com/', image: '/images/Scentrun Luxury Perfume Platform.png' },
-  { title: 'Sarvjan Hit Party', category: 'Websites', description: 'Political party website with membership workflows.', url: 'https://sarvjanhitparty.org/' },
-  { title: 'Aakaar Digital', category: 'Websites', description: 'Digital marketing and IT solutions company website.', url: 'https://aakaardigital.com/' },
-  { title: 'Vyom Media', category: 'Websites', description: 'Digital agency and SEO-focused business positioning.', url: 'https://vyommedia.com/' },
-  { title: 'Pavaki Infra', category: 'Websites', description: 'Construction and infrastructure company website project.', url: 'https://pavakiinfra.com/' },
-  { title: 'Canada Digital Tech', category: 'Websites', description: 'Website and digital presence project.', url: 'https://canadadigitaltech.ca/' },
-  { title: 'Maple Tech Solutions', category: 'Websites', description: 'Website and digital presence project.', url: 'https://mapletechsolution.ca/' },
-  { title: 'TechVora Inc.', category: 'Websites', description: 'Website and digital presence project.', url: 'https://techvorainc.ca/' },
-  { title: 'My Cosmetic Surgery', category: 'Websites', description: 'Website and digital presence project.', url: 'https://mycosmeticsurgery.in/' },
-  { title: 'Cigna USPills', category: 'Websites', description: 'Website and digital presence project.', url: 'https://cignauspills.com/' },
-  { title: 'DV Kids Castle', category: 'Other Projects', description: 'Shopify e-commerce project.', url: null },
-  { title: 'GaonMitra', category: 'Applications', description: 'Bilingual village marketplace application.', url: null },
-  { title: 'TempFixApp / Roadking', category: 'Applications', description: 'Mobile application development.', url: null },
-  { title: 'UGO Platform', category: 'Applications', description: 'Multi-component digital platform.', url: null },
-  { title: 'Vote Vaani', category: 'Other Projects', description: 'Digital initiative and public engagement project.', url: null },
-  { title: 'Wallgreenus', category: 'Websites', description: 'Website and digital presence project.', url: null },
-  { title: 'Branding & Creative Projects', category: 'Other Projects', description: 'Logo, visual identity and marketing creative work.', url: null },
+type FilterOption = 'All Work' | ProjectCategory;
+
+const FILTER_OPTIONS: FilterOption[] = [
+  'All Work',
+  'Applications',
+  'Websites',
+  'Other Projects',
 ];
-const featured = projects.filter((p) => ['Garage Management System', 'Vibemerger CRM', 'Scentrun'].includes(p.title) || p.title.toLowerCase().startsWith('babaspkdedu'));
 
-function Preview({ title, image }: { title: string; image?: string }) {
-  if (title.toLowerCase().startsWith('babaspkdedu')) image = '/images/Education Technology Portfolio Showcase.png';
-  image = image ?? ({
-    'Garage Management System': '/images/Garage Management System Showcase.png',
-    'Babas PK Dedu — School ERP': '/images/Education Technology Portfolio Showcase.png',
-    'Vibemerger CRM': '/images/Vibemerger CRM Operations Dashboard.png',
-    'Scentrun': '/images/Scentrun Luxury Perfume Platform.png',
-  } as Record<string, string>)[title];
-  if (image) return <div className="w-full max-w-full aspect-[16/10] rounded-2xl bg-cream border border-ink/10 overflow-hidden"><img src={image} alt={`${title} project screenshot`} loading="lazy" decoding="async" className="block w-full h-full object-contain object-center" /></div>;
-  return <div className="aspect-[16/10] rounded-2xl bg-cream border border-ink/10 overflow-hidden p-4" aria-label={`${title} preview placeholder`}><div className="h-full rounded-xl border border-ink/10 bg-vanilla" /></div>;
-}
+const directoryProjects = PROJECTS.filter((project) => !project.featured);
 
-export const Projects = () => { const [filter, setFilter] = useState('All Work'); const shown = (filter === 'All Work' ? projects : projects.filter((p) => p.category === filter)).filter((p) => !featured.some((f) => f.title === p.title)); return <section id="projects" className="py-24 md:py-32"><div className="container"><div className="mb-14"><p className="eyebrow mb-5">Selected work</p><h2 className="text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold tracking-[-.06em] leading-[.98]">A selection of<br/>real-world work.</h2></div><div className="grid md:grid-cols-2 gap-8 mb-24">{featured.map((p) => <article key={p.title} className="group"><Preview title={p.title}/><div className="flex justify-between gap-4 mt-5"><div><p className="eyebrow mb-2">Featured · {p.category}</p><h3 className="text-2xl font-extrabold tracking-[-.04em]">{p.title}</h3><p className="mt-2 text-base text-muted leading-7 max-w-md">{p.description}</p></div>{p.url && <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Visit ${p.title}`} className="shrink-0 w-10 h-10 rounded-full border border-ink/15 flex items-center justify-center group-hover:bg-ink group-hover:text-vanilla"><ExternalLink size={16}/></a>}</div></article>)}</div><div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"><div><p className="eyebrow mb-3">More projects</p><h3 className="text-3xl md:text-4xl font-extrabold tracking-[-.05em]">More of the work.</h3></div><div className="flex flex-wrap gap-2">{['All Work','Websites','Applications','Other Projects'].map((x) => <button key={x} onClick={() => setFilter(x)} className={`px-4 py-2 rounded-full text-sm font-bold border ${filter === x ? 'bg-ink text-vanilla border-ink' : 'border-ink/15 hover:border-ink/40'}`}>{x}</button>)}</div></div><div className="grid md:grid-cols-2 gap-x-12">{shown.map((p, i) => <article key={p.title} className="border-t rule py-6 group"><div className="flex justify-between gap-6"><div className="min-w-0 flex gap-4"><span className="text-indigo-muted text-sm pt-1">{String(i + 1).padStart(2, '0')}</span><div><p className="eyebrow mb-2">{p.category}</p><h4 className="text-xl md:text-2xl font-extrabold tracking-[-.03em]">{p.title}</h4><p className="mt-2 text-sm md:text-base text-muted leading-6">{p.description}</p></div></div>{p.url ? <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Visit ${p.title}`} className="shrink-0 w-9 h-9 rounded-full border border-ink/15 flex items-center justify-center group-hover:bg-ink group-hover:text-vanilla"><ExternalLink size={15}/></a> : <span className="shrink-0 text-xs text-muted text-right">Details available<br/>on request</span>}</div></article>)}</div><div className="mt-16 max-w-2xl border-l-2 border-indigo-muted pl-6"><p className="text-xl font-bold">This is just a selection of my work.</p><p className="mt-3 text-base text-muted leading-7">Beyond the projects featured here, I've also worked on additional websites, internal tools, business applications, integrations, automation, UI improvements, deployment and ongoing development.</p></div></div></section>; };
+export const Projects = () => {
+  const [filter, setFilter] = useState<FilterOption>('All Work');
+
+  const visibleDirectory =
+    filter === 'All Work'
+      ? directoryProjects
+      : directoryProjects.filter((project) => project.category === filter);
+
+  return (
+    <>
+      <PageMeta
+        title="Work & Projects — Abhishek Pandey"
+        description="Selected web applications, custom CRMs, school ERPs, e-commerce platforms, and corporate websites built by Abhishek Pandey."
+        path="/projects"
+      />
+
+      <section aria-labelledby="projects-page-heading" className="py-14 sm:py-20 md:py-28">
+        <div className="site-container">
+          <header className="max-w-3xl mb-12 md:mb-16">
+            <p className="text-sm font-semibold text-indigo-muted mb-3">Selected &amp; Client Work</p>
+            <h1
+              id="projects-page-heading"
+              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] leading-[1.03] text-ink text-balance"
+            >
+              Websites, platforms, and systems built for practical use.
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+              From multi-branch workshop ERPs and school administration portals to corporate websites
+              and e-commerce stores. Select any project to read its scope or open the live site.
+            </p>
+          </header>
+
+          {/* Featured Showcase */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 pb-16 md:pb-24 border-b rule">
+            {FEATURED_PROJECTS.map((project, index) => (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                className="group flex flex-col"
+              >
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="block aspect-[16/9] w-full rounded-xl overflow-hidden bg-cream border rule"
+                >
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt ?? `${project.title} screenshot`}
+                      width={1280}
+                      height={720}
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className="block w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                    />
+                  )}
+                </Link>
+
+                <div className="mt-4 flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-indigo-muted uppercase tracking-[0.08em]">
+                      {project.category}
+                    </p>
+                    <h2 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-ink">
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="hover:underline underline-offset-4 decoration-ink/40"
+                      >
+                        {project.title}
+                      </Link>
+                    </h2>
+                    <p className="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+                      {project.shortDescription}
+                    </p>
+                  </div>
+
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Visit live website for ${project.title}`}
+                      className="shrink-0 mt-1 w-10 h-10 rounded-full border border-ink/20 inline-flex items-center justify-center text-ink hover:bg-ink hover:text-vanilla transition-colors"
+                    >
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          {/* Complete Project Directory */}
+          <div className="pt-14 md:pt-20">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+              <div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-[-0.03em] text-ink">
+                  Additional projects
+                </h2>
+                <p className="mt-2 text-sm sm:text-base text-muted">
+                  Websites, web applications, and digital builds across industries.
+                </p>
+              </div>
+
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter projects by category"
+              >
+                {FILTER_OPTIONS.map((option) => {
+                  const active = filter === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setFilter(option)}
+                      aria-pressed={active}
+                      className={`min-h-[40px] px-4 py-1.5 rounded-full text-sm font-bold border transition-colors ${
+                        active
+                          ? 'bg-ink text-vanilla border-ink'
+                          : 'border-ink/20 text-ink hover:bg-cream hover:border-ink/40'
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+              {visibleDirectory.map((project, index) => (
+                <article
+                  key={project.slug}
+                  className="border-t rule py-6 flex items-start justify-between gap-5 group"
+                >
+                  <div className="min-w-0 flex gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="text-indigo-muted text-xs font-bold pt-1.5 tabular-nums shrink-0"
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-indigo-muted uppercase tracking-[0.08em]">
+                        {project.category}
+                      </p>
+                      <h3 className="mt-1 text-lg sm:text-xl font-extrabold tracking-[-0.02em] text-ink">
+                        <Link
+                          to={`/projects/${project.slug}`}
+                          className="hover:underline underline-offset-4 decoration-ink/40"
+                        >
+                          {project.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-1.5 text-sm sm:text-base text-muted leading-relaxed">
+                        {project.shortDescription}
+                      </p>
+                      <div className="mt-3 flex flex-wrap items-center gap-4 text-xs font-bold">
+                        <Link
+                          to={`/projects/${project.slug}`}
+                          className="text-ink underline underline-offset-4 decoration-ink/35 hover:decoration-ink"
+                        >
+                          Project details
+                        </Link>
+                        {project.url && (
+                          <a
+                            href={project.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-muted hover:text-ink transition-colors"
+                          >
+                            <span>Live site</span>
+                            <ArrowUpRight size={13} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-14 max-w-2xl border-l-2 border-indigo-muted pl-5 py-1">
+              <p className="text-lg font-bold text-ink">More work behind the scenes</p>
+              <p className="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+                Alongside the work listed here, I regularly build internal operational tools, API
+                integrations, UI refinements, and ongoing production updates for businesses.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};

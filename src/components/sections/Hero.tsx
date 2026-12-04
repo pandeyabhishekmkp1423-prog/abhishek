@@ -1,27 +1,94 @@
-export const Hero = () => (
-  <section className="pt-32 pb-16 md:pt-40 md:pb-20">
-    <div className="container grid md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px] items-center gap-10 md:gap-16">
-      <div className="min-w-0 max-w-4xl">
-        <p className="eyebrow mb-5">Abhishek · Lucknow, India</p>
-        <h1 className="text-[clamp(3rem,6.6vw,7rem)] leading-[.94] tracking-[-.075em] font-extrabold">
-          Building digital<br /><span className="text-indigo-muted">experiences</span><br />that make a difference.
-        </h1>
-        <p className="mt-7 max-w-xl text-base md:text-lg leading-8 text-muted">
-          Websites, applications and digital products made clear and useful.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#projects" className="px-5 py-3 rounded-full bg-ink text-vanilla font-bold">Explore my work <span aria-hidden="true">↗</span></a>
-          <a href="#about" className="px-5 py-3 rounded-full border border-ink/20 font-bold hover:bg-white">About me</a>
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { PROFILE } from '@/src/data/profile';
+import './Hero.css';
+
+export const Hero = () => {
+  return (
+    <section className="hero-section" aria-labelledby="hero-heading">
+      <div className="site-container">
+        <div className="hero-grid">
+          {/* Mobile-only header lockup pairing portrait and identity intentionally */}
+          <div className="hero-mobile-identity">
+            <div className="hero-portrait-frame hero-portrait-frame--mobile">
+              <img
+                src="/images/optimized/abhishek-avatar.webp"
+                alt="Abhishek Pandey, Full-Stack Web Developer"
+                width={800}
+                height={800}
+                fetchPriority="high"
+                decoding="async"
+                className="hero-portrait-img"
+              />
+            </div>
+            <div className="hero-mobile-meta">
+              <p className="hero-identity-name">{PROFILE.name}</p>
+              <p className="hero-identity-role">
+                {PROFILE.role} · {PROFILE.location}
+              </p>
+            </div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="hero-copy"
+          >
+            <p className="hero-desktop-label">
+              {PROFILE.role} · {PROFILE.location}
+            </p>
+
+            <h1 id="hero-heading" className="hero-heading">
+              Practical websites, apps, and business systems.
+            </h1>
+
+            <p className="hero-description">
+              I’m {PROFILE.name}. I design and build React and Next.js applications, custom CRMs,
+              ERPs, and e-commerce platforms shaped around real operational workflows.
+            </p>
+
+            <div className="hero-actions">
+              <Link to="/projects" className="hero-primary">
+                <span>Explore my work</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+              <Link to="/contact" className="hero-secondary">
+                Get in touch
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Desktop & Tablet portrait column */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="hero-desktop-portrait"
+          >
+            <div className="hero-portrait-frame hero-portrait-frame--desktop">
+              <img
+                src="/images/optimized/abhishek-avatar.webp"
+                alt="Abhishek Pandey, Full-Stack Web Developer"
+                width={800}
+                height={800}
+                fetchPriority="high"
+                decoding="async"
+                className="hero-portrait-img"
+              />
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="hero-transition">
+          <span>Selected work</span>
+          <a href="#selected-work" className="hero-scroll-link">
+            <span>View featured projects</span>
+            <ArrowDown size={14} aria-hidden="true" />
+          </a>
         </div>
       </div>
-      <div className="flex justify-start md:justify-end">
-        <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-full bg-cream border-8 border-cream shadow-sm overflow-hidden">
-          <img src="/images/abhishek-avatar.png" alt="Professional avatar of Abhishek" className="block w-full h-full object-cover object-center" />
-        </div>
-      </div>
-    </div>
-    <div className="container mt-16 md:mt-20 pt-4 border-t rule flex justify-between text-sm text-muted">
-      <span>Selected work</span><span>Scroll ↓</span>
-    </div>
-  </section>
-);
+    </section>
+  );
+};

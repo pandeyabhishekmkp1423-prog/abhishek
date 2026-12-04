@@ -21,7 +21,7 @@
       ]
     },
     "allowImportingTsExtensions": true,
-    "noEmit": true
-  },
-  "exclude": ["src/components/ui/Hyperspeed.tsx"]
+    "noEmit": true,
+    "types": ["vite/client"]
+  }
 }

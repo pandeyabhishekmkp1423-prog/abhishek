@@ -1,6 +1,95 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
-@theme { --font-sans: "Manrope", sans-serif; --color-ink:#282B4A; --color-vanilla:#EEEBDA; --color-cream:#F8F6EC; --color-muted:#777765; --color-indigo-muted:#777A9A; }
-@layer base { *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:#EEEBDA;color:#282B4A;font-family:"Manrope",sans-serif;overflow-x:hidden} a{color:inherit;text-decoration:none} button,a{transition:all .2s ease} }
-@layer utilities { .container{width:min(1180px,calc(100% - 48px));margin-inline:auto}.eyebrow{color:#777A9A;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.rule{border-color:rgba(40,43,74,.14)} }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ink: #282B4A;
+  --color-vanilla: #EEEBDA;
+  --color-cream: #F8F6EC;
+  --color-muted: #545549;
+  --color-indigo-muted: #4D5073;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-vanilla);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .site-container {
+    width: min(1180px, calc(100% - 2rem));
+    margin-inline: auto;
+  }
+
+  @media (min-width: 640px) {
+    .site-container {
+      width: min(1180px, calc(100% - 3rem));
+    }
+  }
+
+  .rule {
+    border-color: rgba(40, 43, 74, 0.14);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-ink);
+  color: var(--color-vanilla);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,10 +1,122 @@
-import { Routes, Route, Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/ui/Navbar';
 import { Hero } from './components/sections/Hero';
+import { FeaturedProjects } from './components/sections/FeaturedProjects';
 import { Projects } from './components/sections/Projects';
-import { Contact } from './components/sections/Contact';
+import { ProjectDetail } from './components/sections/ProjectDetail';
+import { AboutPage, AboutPreview } from './components/sections/About';
+import { Contact, ContactHomeBand } from './components/sections/Contact';
+import { PageMeta } from './components/seo/PageMeta';
+import { PROFILE } from './data/profile';
 
-const Footer = () => <footer className="py-10 border-t rule"><div className="container flex flex-col sm:flex-row justify-between gap-3 text-sm text-muted"><span>© 2026 Abhishek Pandey</span><span>Lucknow, India · <a href="mailto:pandeyabhishekmk1423@gmail.com">pandeyabhishekmk1423@gmail.com</a></span></div></footer>;
-const About = () => <section className="py-28 md:py-40"><div className="container max-w-4xl"><p className="eyebrow mb-5">About me</p><h1 className="text-[clamp(3rem,7vw,6rem)] font-extrabold tracking-[-.07em] leading-[.95]">Building useful things for real-world needs.</h1><div className="mt-12 grid md:grid-cols-[.8fr_1.2fr] gap-12"><p className="text-2xl leading-9 font-medium">I'm Abhishek, a Full-Stack Web Developer based in Lucknow, India.</p><div className="text-base md:text-lg leading-8 text-muted space-y-6"><p>I specialize in building modern websites, business applications, management systems, and scalable digital products.</p><p>My work focuses on turning business requirements into practical, reliable, and user-friendly digital solutions. I work across frontend and backend development, building everything from responsive websites and eCommerce platforms to complex business management systems, ERP solutions, and custom CRM applications.</p><p>I enjoy understanding how businesses operate, identifying their technical requirements, and developing solutions that simplify workflows, improve efficiency, and support long-term growth.</p><p>I believe good development is not just about writing code. It's about creating digital products that solve real problems and deliver meaningful value.</p></div></div><div className="mt-20 grid sm:grid-cols-2 gap-8 border-t rule pt-8">{['Frontend development','Backend development','Business applications & management systems','eCommerce development'].map((x,i)=><div key={x}><span className="text-indigo-muted text-sm">0{i+1}</span><h2 className="mt-2 text-xl font-extrabold">{x}</h2></div>)}</div></div></section>;
-const Home = () => <><Hero/><section id="about" className="py-28 md:py-40 bg-cream"><div className="container grid lg:grid-cols-[.7fr_1.3fr] gap-16 lg:gap-28"><div><p className="eyebrow mb-5">About me</p><h2 className="text-4xl md:text-6xl font-extrabold tracking-[-.05em] leading-[1.05]">Useful by design.</h2></div><div><p className="text-2xl md:text-3xl leading-[1.35] font-medium">I'm Abhishek, a Full-Stack Web Developer based in Lucknow, India.</p><p className="mt-7 text-lg leading-8 text-muted">I build websites, business applications, management systems, and digital products that are practical, dependable, and designed around real-world needs.</p><Link to="/about" className="inline-block mt-7 font-bold underline underline-offset-4">Read more about me ↗</Link></div></div></section></>;
-export default function App(){return <><Navbar/><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/projects" element={<Projects/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<section className="container py-48"><h1 className="text-6xl font-extrabold">Page not found.</h1><Link to="/" className="inline-block mt-6 underline">Back home</Link></section>}/></Routes><Footer/></>}
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
+
+const Footer = () => (
+  <footer className="py-10 border-t rule">
+    <div className="site-container flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-muted">
+      <p className="m-0">
+        © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}
+      </p>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="hover:text-ink transition-colors break-all"
+        >
+          {PROFILE.email}
+        </a>
+        <a href={PROFILE.phoneHref} className="hover:text-ink transition-colors">
+          {PROFILE.phoneDisplay}
+        </a>
+        <a
+          href={PROFILE.githubHref}
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-ink transition-colors"
+        >
+          {PROFILE.githubLabel}
+        </a>
+      </div>
+    </div>
+  </footer>
+);
+
+const Home = () => (
+  <>
+    <PageMeta
+      title="Abhishek Pandey — Full-Stack Web Developer"
+      description="Portfolio of Abhishek Pandey, a Full-Stack Web Developer in Lucknow, India building websites, React & Next.js apps, CRM/ERP systems, and e-commerce platforms."
+      path="/"
+    />
+    <Hero />
+    <FeaturedProjects />
+    <AboutPreview />
+    <ContactHomeBand />
+  </>
+);
+
+const NotFound = () => (
+  <>
+    <PageMeta
+      title="Page Not Found — Abhishek Pandey"
+      description="The requested page could not be found."
+      path="/404"
+    />
+    <section className="site-container py-24 md:py-36">
+      <p className="text-sm font-semibold text-indigo-muted">404</p>
+      <h1 className="mt-2 text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] text-ink">
+        Page not found.
+      </h1>
+      <p className="mt-4 text-base text-muted max-w-md">
+        The page you’re looking for doesn’t exist or may have moved.
+      </p>
+      <Link
+        to="/"
+        className="inline-flex items-center justify-center mt-8 min-h-[44px] px-5 py-2.5 rounded-full bg-ink text-vanilla text-sm font-bold hover:opacity-90 transition-opacity"
+      >
+        Back home
+      </Link>
+    </section>
+  </>
+);
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <ScrollToTop />
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <main id="main-content" className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
+  );
+}
